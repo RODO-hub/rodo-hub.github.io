@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shegufta Rodoshi Rahman — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2f5a;
+    --teal: #2a7f72;
+    --gold: #c9a84c;
+    --cream: #f8f5ef;
+    --warm-white: #fdfcfa;
+    --text: #1e1e1e;
+    --muted: #6b6b6b;
+    --border: #e0dbd0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,252,250,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 8vw 60px;
+    background: linear-gradient(135deg, var(--warm-white) 60%, #e8f3f1 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(42,127,114,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-text { max-width: 540px; }
+  .hero-eyebrow {
+    font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 1rem; font-weight: 500;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    line-height: 1.1; color: var(--navy);
+    margin-bottom: 1.2rem;
+  }
+  .hero-name em { font-style: italic; color: var(--teal); }
+  .hero-tagline {
+    font-size: 1.05rem; line-height: 1.7; color: var(--muted);
+    margin-bottom: 2rem; font-weight: 300; max-width: 420px;
+  }
+  .hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    padding: 0.65rem 1.4rem; border-radius: 2px; font-size: 0.82rem;
+    font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary { background: var(--navy); color: white; }
+  .btn-primary:hover { background: var(--teal); }
+  .btn-outline { border: 1.5px solid var(--navy); color: var(--navy); }
+  .btn-outline:hover { background: var(--navy); color: white; }
+
+  .hero-visual {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 1.2rem; padding-left: 3rem;
+  }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card {
+    background: white; border: 1px solid var(--border);
+    padding: 1.4rem 1.2rem; text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; color: var(--navy); line-height: 1;
+  }
+  .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.3rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 8vw; }
+  section:nth-child(even) { background: var(--cream); }
+
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 0.5rem; font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: var(--navy); margin-bottom: 3rem;
+    border-bottom: 1px solid var(--border); padding-bottom: 1rem;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 160px 1fr;
+    gap: 2rem; padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+  .exp-dates {
+    font-size: 0.78rem; color: var(--muted); letter-spacing: 0.05em; padding-top: 0.2rem;
+  }
+  .exp-tag {
+    display: inline-block; font-size: 0.68rem; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 0.2rem 0.6rem;
+    background: rgba(42,127,114,0.1); color: var(--teal);
+    border-radius: 2px; margin-top: 0.6rem; font-weight: 500;
+  }
+  .exp-org { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.2rem; }
+  .exp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--navy); margin-bottom: 0.8rem;
+  }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .exp-bullets li {
+    font-size: 0.9rem; line-height: 1.6; color: #333;
+    padding-left: 1rem; position: relative;
+  }
+  .exp-bullets li::before {
+    content: '—'; position: absolute; left: 0;
+    color: var(--teal); font-weight: 500;
+  }
+
+  /* ── PROJECTS ── */
+  .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: white; border: 1px solid var(--border);
+    padding: 1.8rem; position: relative; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--teal);
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+  .project-year { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 0.6rem; text-transform: uppercase; }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; color: var(--navy); margin-bottom: 0.8rem; line-height: 1.3;
+  }
+  .project-desc { font-size: 0.88rem; line-height: 1.65; color: #444; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .ptag {
+    font-size: 0.68rem; padding: 0.2rem 0.5rem; border: 1px solid var(--border);
+    color: var(--muted); border-radius: 2px; letter-spacing: 0.06em;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+  .skill-group { background: white; border: 1px solid var(--border); padding: 1.6rem; }
+  .skill-group-title {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 1rem; font-weight: 500;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-pill {
+    font-size: 0.8rem; padding: 0.3rem 0.7rem;
+    background: var(--cream); color: var(--text); border-radius: 2px;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  .cert-list { display: flex; flex-direction: column; gap: 1rem; }
+  .cert-item {
+    display: flex; align-items: flex-start; gap: 1.2rem;
+    background: white; border: 1px solid var(--border); padding: 1.2rem 1.4rem;
+  }
+  .cert-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .cert-name { font-size: 0.92rem; font-weight: 500; color: var(--navy); margin-bottom: 0.2rem; }
+  .cert-issuer { font-size: 0.8rem; color: var(--muted); }
+
+  /* ── LEADERSHIP ── */
+  .lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .lead-card {
+    background: white; border: 1px solid var(--border); padding: 1.6rem;
+    border-left: 3px solid var(--gold);
+  }
+  .lead-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--navy); margin-bottom: 0.3rem;
+  }
+  .lead-org { font-size: 0.82rem; color: var(--teal); margin-bottom: 0.6rem; font-weight: 500; }
+  .lead-desc { font-size: 0.86rem; line-height: 1.6; color: #444; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.7);
+    padding: 3rem 8vw; text-align: center;
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: white; margin-bottom: 0.5rem;
+  }
+  .footer-links { display: flex; justify-content: center; gap: 2rem; margin-top: 1.2rem; }
+  .footer-links a { color: rgba(255,255,255,0.6); font-size: 0.82rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 100px 6vw 60px; }
+    .hero-visual { padding-left: 0; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .lead-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 4vw; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Shegufta Rodoshi Rahman</span>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text fade-in">
+    <p class="hero-eyebrow">Environmental Science & Policy</p>
+    <h1 class="hero-name">Shegufta<br><em>Rodoshi</em> Rahman</h1>
+    <p class="hero-tagline">Graduate researcher and educator at Indiana University, specializing in energy policy, climate science, and GIS-based environmental analysis. Passionate about translating complex environmental challenges into actionable solutions.</p>
+    <div class="hero-links">
+      <a href="mailto:srrahman@iu.edu" class="btn btn-primary">Get in touch</a>
+      <a href="https://linkedin.com/in/sheguftarodoshi24" class="btn btn-outline" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-visual fade-in">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">3.41</div>
+        <div class="stat-label">Graduate GPA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Students mentored</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">11</div>
+        <div class="stat-label">ArcGIS Pro modules</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Research projects</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Background</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-list">
+
+    <div class="exp-item fade-in">
+      <div>
+        <div class="exp-dates">May – Aug 2026</div>
+        <div class="exp-tag">Current</div>
+      </div>
+      <div>
+        <div class="exp-org">Indiana University – Foster Hall Residence Life</div>
+        <div class="exp-title">Conference Assistant (Part-Time)</div>
+        <ul class="exp-bullets">
+          <li>Manage front-desk operations and provide 24-hour on-call hospitality support for conference guests, summer school students, camp participants, and New Student Orientation (NSO) attendees at Foster Hall.</li>
+          <li>Serve as the first point of contact after business hours, resolving guest concerns and escalating issues as needed within the Residence Life chain of command.</li>
+          <li>Lead orientation tours for incoming residents and coordinate room inspections, bag-and-tag processes, and administrative logistics during May closing and fall opening transitions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div>
+        <div class="exp-dates">May – Aug 2026</div>
+        <div class="exp-tag">Current</div>
+      </div>
+      <div>
+        <div class="exp-org">Mother Hubbard's Cupboard</div>
+        <div class="exp-title">Education Program Intern (Part-Time)</div>
+        <ul class="exp-bullets">
+          <li>Support the Education Program at a social-justice-oriented community food resource center, contributing to patron engagement, program implementation, and community-building initiatives.</li>
+          <li>Develop educational resources — recipes, informational handouts, and pantry signage — and assist the Program Coordinator in organizing and promoting cooking workshops and skill-sharing events.</li>
+          <li>Assist with special events including Hub Lunch and Dig and Dine; contribute to program reporting and materials management while engaging patrons across all ages and backgrounds.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div>
+        <div class="exp-dates">Apr 2026 – Present</div>
+        <div class="exp-tag">Current</div>
+      </div>
+      <div>
+        <div class="exp-org">Indiana University Dining — Indiana Memorial Union (IMU)</div>
+        <div class="exp-title">Food Service Worker → Supervisor (Part-Time)</div>
+        <ul class="exp-bullets">
+          <li>Started as a Food Service Worker and advanced to a supervisory role within the IU Dining team at IMU, overseeing day-to-day food service operations and supporting staff coordination during shifts.</li>
+          <li>Demonstrated reliability, initiative, and leadership in a fast-paced service environment while balancing concurrent academic and teaching commitments.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div>
+        <div class="exp-dates">Jan – May 2026</div>
+      </div>
+      <div>
+        <div class="exp-org">Indiana University Bloomington</div>
+        <div class="exp-title">Graduate Teaching Assistant — Public Budgeting & Finance</div>
+        <ul class="exp-bullets">
+          <li>Provide individualized academic support and detailed written feedback to 30+ graduate students on complex fiscal policy content on a weekly basis.</li>
+          <li>Coordinate all course logistics through Canvas LMS while managing concurrent teaching responsibilities across multiple courses.</li>
+          <li>Author analytical memos and written assessments on strict weekly deadlines, maintaining consistent and high-quality instructional communication.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div>
+        <div class="exp-dates">Jan – May 2026</div>
+      </div>
+      <div>
+        <div class="exp-org">Indiana University Bloomington</div>
+        <div class="exp-title">Associate Instructor — Environmental Organic Chemistry</div>
+        <ul class="exp-bullets">
+          <li>Facilitate graduate-level instruction on organic pollutants, environmental fate, and contaminant transport, translating dense scientific content into accessible learning materials for diverse student backgrounds.</li>
+          <li>Conduct scheduled office hours in-person and via Zoom, supporting student comprehension through problem-based and discussion-driven guidance.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div>
+        <div class="exp-dates">Aug – Dec 2025</div>
+      </div>
+      <div>
+        <div class="exp-org">Indiana University Bloomington</div>
+        <div class="exp-title">Graduate Teaching Assistant — Environmental Management</div>
+        <ul class="exp-bullets">
+          <li>Co-instructed a graduate-level course covering environmental law, federal and state regulatory frameworks, and sustainability policy, building deep fluency in environmental governance.</li>
+          <li>Reviewed and provided written feedback on expert testimony drafts, strategic policy plans, and performance reports, sharpening technical communication and regulatory interpretation.</li>
+          <li>Engaged students in applied learning by connecting real-world policy examples to coursework, fostering critical thinking and experiential understanding.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div>
+        <div class="exp-dates">Aug – Dec 2025</div>
+      </div>
+      <div>
+        <div class="exp-org">Indiana University Bloomington</div>
+        <div class="exp-title">Teaching Assistant — SPH H263 Personal Health</div>
+        <ul class="exp-bullets">
+          <li>Supported a fully asynchronous undergraduate health course across topics including emotional health, nutrition, chronic disease, and environmental health.</li>
+          <li>Facilitated student engagement online by responding to queries, supporting discussions, and translating complex health concepts into accessible content for a diverse undergraduate audience.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div>
+        <div class="exp-dates">Jun – Aug 2025</div>
+      </div>
+      <div>
+        <div class="exp-org">Indiana University Bloomington</div>
+        <div class="exp-title">Enrollment Assistant (Part-Time)</div>
+        <ul class="exp-bullets">
+          <li>Processed 100+ student onboarding records and resolved 15+ daily student inquiries, demonstrating precision and reliability under a high-volume workload.</li>
+          <li>Guided incoming students through onboarding steps and collaborated with admissions and student services teams to facilitate a smooth summer intake process.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div>
+        <div class="exp-dates">Jan – Apr 2023</div>
+      </div>
+      <div>
+        <div class="exp-org">icddr,b — International Centre for Diarrhoeal Disease Research, Bangladesh</div>
+        <div class="exp-title">Research Intern — Environmental Interventions Unit</div>
+        <ul class="exp-bullets">
+          <li>Conducted policy analysis and mixed-methods research on environmental health interventions, synthesizing findings into structured briefs for multi-stakeholder audiences.</li>
+          <li>Applied systematic literature review methodology to evaluate and synthesize peer-reviewed studies, building rigorous source assessment skills.</li>
+          <li>Managed air quality datasets across multiple field sites, ensuring data integrity and accurate record keeping.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div>
+        <div class="exp-dates">Jan 2023</div>
+      </div>
+      <div>
+        <div class="exp-org">Environment and Social Development Organization (ESDO), Dhaka</div>
+        <div class="exp-title">Policy Research Intern</div>
+        <ul class="exp-bullets">
+          <li>Authored analytical articles on environmental policy for public-facing advocacy campaigns, writing clearly and compellingly for a target readership on deadline.</li>
+          <li>Translated research materials across languages to extend stakeholder reach, reflecting strong communication adaptability for diverse professional audiences.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Academic Work</p>
+  <h2 class="section-title">Research & Projects</h2>
+  <div class="project-grid">
+
+    <div class="project-card fade-in" style="border-top: 3px solid var(--gold);">
+      <div class="project-year">Spring 2026 &nbsp;·&nbsp; GEOG-G 535: Remote Sensing</div>
+      <div class="project-title">Spatio-temporal Analysis of Columbia Glacier Dynamics Using Landsat NDSI &amp; NDVI (2000–2025)</div>
+      <p class="project-desc">Applied NDSI and NDVI spectral indices to 25 years of Landsat 5, 7, and 8 imagery over Columbia Glacier, Alaska — one of the fastest-retreating tidewater glaciers in the world. Developed and executed the full analysis pipeline in Google Earth Engine using JavaScript, with supplementary data retrieval via USGS Earth Explorer.</p>
+      <p class="project-desc" style="margin-top:0.6rem;">NDSI thresholding (threshold = 0.4) delineated glacier extent across five benchmark years (2000–2025), tracking area fluctuations between ~6.9–7.6 km². A comparative NDSI + NDVI method revealed severe post-2015 underestimation (e.g., 0.35 km² vs. 7.36 km²), attributable to meltwater and surface impurities — confirming NDSI-only as the validated approach. A 2 km periglacial buffer captured land-cover transitions and confirmed vegetation absence within the glacier mask.</p>
+      <div class="project-tags"><span class="ptag">Google Earth Engine</span><span class="ptag">JavaScript</span><span class="ptag">Landsat</span><span class="ptag">NDSI</span><span class="ptag">NDVI</span><span class="ptag">Cryosphere</span><span class="ptag">Remote Sensing</span></div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-year">Spring 2026</div>
+      <div class="project-title">Urban Air Quality Policy Analysis: London's Traffic Pollution Strategy</div>
+      <p class="project-desc">In-depth policy analysis of London's two-decade instrument package — Congestion Charge, Low Emission Zone, and Ultra Low Emission Zone — using the Richards & Richards taxonomy. Evaluated effectiveness, instrument-externality mismatches, and distributional equity impacts across socioeconomic groups.</p>
+      <div class="project-tags"><span class="ptag">Policy Analysis</span><span class="ptag">Air Quality</span><span class="ptag">Urban Systems</span></div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-year">2025 – 2026</div>
+      <div class="project-title">GIS Analysis: Solar Power Generation Potential, Southwestern USA</div>
+      <p class="project-desc">Led team spatial analysis using ArcGIS Pro to evaluate clean energy site suitability across the Southwest. Produced spatial layers, site suitability maps, and a technical report synthesizing results for course stakeholders.</p>
+      <div class="project-tags"><span class="ptag">ArcGIS Pro</span><span class="ptag">Clean Energy</span><span class="ptag">Spatial Analysis</span></div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-year">2025 – 2026</div>
+      <div class="project-title">GIS Analysis: Wind Turbine Land-Use Impacts, Indiana</div>
+      <p class="project-desc">Independently analyzed wind turbine land-use patterns across Indiana using ArcGIS Pro. Produced vector maps and a structured technical report examining clean energy trade-offs between land use, ecology, and energy generation.</p>
+      <div class="project-tags"><span class="ptag">ArcGIS Pro</span><span class="ptag">Wind Energy</span><span class="ptag">Land Use</span></div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-year">May 2023</div>
+      <div class="project-title">Senior Research Thesis: Condensate Water Reuse Assessment</div>
+      <p class="project-desc">Designed and conducted a field-based physicochemical water quality study evaluating the reuse potential of condensate water. Synthesized findings into a technical report presented to a departmental review board.</p>
+      <div class="project-tags"><span class="ptag">Water Quality</span><span class="ptag">Field Research</span><span class="ptag">Thesis</span></div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-year">Selected Additional</div>
+      <div class="project-title">Brazil's Energy System: A Low Carbon Future</div>
+      <p class="project-desc">Analyzed Brazil's energy transition pathways and policy landscape toward a low-carbon economy, examining renewable energy capacity, fossil fuel dependency, and socioeconomic implications of decarbonization.</p>
+      <div class="project-tags"><span class="ptag">Energy Policy</span><span class="ptag">Decarbonization</span></div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-year">Selected Additional</div>
+      <div class="project-title">Plastic Pollution in Coastal Ecosystems</div>
+      <p class="project-desc">Examined the sources, transport mechanisms, and ecological impacts of plastic pollution in coastal marine environments, with a focus on policy interventions and international governance frameworks.</p>
+      <div class="project-tags"><span class="ptag">Marine Pollution</span><span class="ptag">Coastal Science</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Technical</p>
+  <h2 class="section-title">Skills & Certifications</h2>
+  <div class="skills-grid" style="margin-bottom: 3rem;">
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">GIS & Remote Sensing</div>
+      <div class="skill-pills">
+        <span class="skill-pill">ArcGIS Pro</span>
+        <span class="skill-pill">ArcGIS Online</span>
+        <span class="skill-pill">ArcGIS StoryMaps</span>
+        <span class="skill-pill">Google Earth Engine</span>
+        <span class="skill-pill">ENVI</span>
+      </div>
+    </div>
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">Statistical & Data Analysis</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">R</span>
+        <span class="skill-pill">STATA</span>
+        <span class="skill-pill">SPSS</span>
+        <span class="skill-pill">MATLAB</span>
+        <span class="skill-pill">Excel</span>
+        <span class="skill-pill">Power BI</span>
+      </div>
+    </div>
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">Teaching & Instructional</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Canvas LMS</span>
+        <span class="skill-pill">Curriculum Design</span>
+        <span class="skill-pill">Written Feedback</span>
+        <span class="skill-pill">Zoom</span>
+        <span class="skill-pill">Asynchronous Instruction</span>
+      </div>
+    </div>
+    <div class="skill-group fade-in">
+      <div class="skill-group-title">Research Methods</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Systematic Literature Review</span>
+        <span class="skill-pill">Policy Analysis</span>
+        <span class="skill-pill">Mixed Methods</span>
+        <span class="skill-pill">Field Research</span>
+        <span class="skill-pill">EndNote 20</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cert-list">
+    <div class="cert-item fade-in">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">ESRI ArcGIS Pro Certification — 11 Modules</div>
+        <div class="cert-issuer">ESRI</div>
+      </div>
+    </div>
+    <div class="cert-item fade-in">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">Remote Sensing & GIS for Public Health</div>
+        <div class="cert-issuer">CHIRAL Bangladesh — December 2024</div>
+      </div>
+    </div>
+    <div class="cert-item fade-in">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">Systematic Literature Review</div>
+        <div class="cert-issuer">icddr,b — March 2023</div>
+      </div>
+    </div>
+    <div class="cert-item fade-in">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">EndNote 20 Reference Management</div>
+        <div class="cert-issuer">icddr,b — March 2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <p class="section-label">Community</p>
+  <h2 class="section-title">Leadership & Service</h2>
+  <div class="lead-grid">
+    <div class="lead-card fade-in">
+      <div class="lead-role">Community Officer</div>
+      <div class="lead-org">Bangladesh Student Association (BDSA), IU Bloomington — Apr 2026–Present</div>
+      <p class="lead-desc">Serve as a community liaison for Bangladeshi students at IU Bloomington, supporting cultural engagement, peer connection, and community programming for the upcoming academic year.</p>
+    </div>
+    <div class="lead-card fade-in">
+      <div class="lead-role">Department Chair — Environmental Science</div>
+      <div class="lead-org">Women in Science at Indiana University — Aug 2025–Present</div>
+      <p class="lead-desc">Organize and chair weekly departmental meetings, curate speaker panels, and execute professional development events. Mentor undergraduate environmental science students by translating research into actionable academic and career guidance. Coordinate outreach to increase student participation in science communities.</p>
+    </div>
+    <div class="lead-card fade-in">
+      <div class="lead-role">Participant — UN Global Day Competition</div>
+      <div class="lead-org">IUB Global Gatekeepers Club — 2024</div>
+      <p class="lead-desc">Represented Independent University Bangladesh in cross-disciplinary dialogue on UN Sustainable Development Goals, engaging with global environmental and sustainability challenges alongside peers from diverse disciplines.</p>
+    </div>
+    <div class="lead-card fade-in">
+      <div class="lead-role">Honors</div>
+      <div class="lead-org">Independent University Bangladesh</div>
+      <p class="lead-desc">Dean's Merit List, Summer 2022 &nbsp;·&nbsp; Dean's List, Spring 2022 &nbsp;·&nbsp; Dean's List, Spring 2020</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Shegufta Rodoshi Rahman</div>
+  <div style="font-size:0.85rem; margin-top:0.3rem;">M.S. Environmental Science · Indiana University Bloomington</div>
+  <div class="footer-links">
+    <a href="mailto:srrahman@iu.edu">srrahman@iu.edu</a>
+    <a href="tel:6673081911">(667) 308-1911</a>
+    <a href="https://linkedin.com/in/sheguftarodoshi24" target="_blank">LinkedIn</a>
+    <a href="#">Bloomington, IN</a>
+  </div>
+  <div style="margin-top:1.5rem; font-size:0.75rem; opacity:0.5;">© 2026 Shegufta Rodoshi Rahman</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
